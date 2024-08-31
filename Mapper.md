@@ -22,3 +22,50 @@ Something with ChroMappers Intersections raycasting system.
 
 
 
+# Editor
+A VERY lengthy gameobject. This object contains many components, and many objects with many components. Since everything in here has a lot of moving parts and dependencies of each other, I will try to locate the base and move up.
+
+## Level Loader
+
+## Auto Time Sync Controller
+
+## Song Speed Controller
+
+## Grid Rendering Controller
+
+## Time Mapping Controller
+
+## Input
+
+## Rotation Controller
+
+## Platform Toggle Disablable Objects
+
+## Waveform
+
+## Moveable Grid
+
+## Rotating
+
+## Camera Animation (Noodle Implementation)
+
+## Vertical Grid Callback
+
+## Spawn Callback
+
+## Despawn Callback
+
+## Beat Saber Cut Sound Callback
+
+<hr>
+
+# Map Editor UI
+
+<hr>
+
+ReUsable prefabs, Geometry, Noodle, Animations
+
+
+
+
+
