@@ -26,17 +26,38 @@ Something with ChroMappers Intersections raycasting system.
 A VERY lengthy gameobject. This object contains many components, and many objects with many components. Since everything in here has a lot of moving parts and dependencies of each other, I will try to locate the base and move up.
 
 ### Auto Save Controller
-This controller controls auto saving of maps. The class consists of properties such as the max autosaves count. Most of the action happens in the `Start`, `Update`, and `Save` methods. On The `Start` method, it initializes the `autoSaveToggle` property, and registers the autosaves to the class by looping through every autosave directory if there are any. In the `Update` method, it seems to be a bit of a mess, however focusing on the lower part, you notice `t` is incremented by `deltaTime`, and if `t` is larger than the `autoSaveInterval`, it will set `t` back to 0 and autosave. (TODO: Explain the save Method)
+This controller controls auto saving of maps. The class consists of properties such as the max autosaves count. Most of the action happens in the `Start`, `Update`, and `Save` methods. On The `Start` method, it initializes the `autoSaveToggle` property, and registers the autosaves to the class by looping through every autosave directory if there are any. In the `Update` method, it seems to be a bit of a mess, however focusing on the lower part, you notice `t` is incremented by `deltaTime`, and if `t` is larger than the `autoSaveInterval`, it will set `t` back to 0 and autosave.
 
 ### Editor Scale Controller
+**Will be covered soon or never.**
 
 ### Select Object On Grid
+This class seems to be unfinished/unused. It adds a delegate to the `ObjectWasSelectedEvent` event to `ObjectSelected`, which is empty.
 
 ### Selection Controller
+The selection controller is a really fun and interesting method to go over. This method manages all selected, copied, and deleted objects. You will notice it has lists (`HashSet` in this case) of selected and copied objects. It also has actions for `ObjectWasSelectedEvent`, `SelectionChangedEvent`, and `SelectionPastedEvent`. These can be used in delegates and data passed into methods for further modification. You will also notice this class also manages the colors of selected and copied events (teal and green). 
+
+Starting off, we will look into the `Select` method. This method will handle the selection of one object (Shift + Click). This is a fairly simple method as all this does is add the object to the `SelectedObjects` property, sets the outline color or the object in the editor, and Invoke the events if told to do so.
+
+Looking at `SelectBetween` now, this method handles multiple objects when selecting (Ctrl + Scroll). It is also fairly simple, it works the same as Select, but it includes an extra step of iterating through every event in the difficulty, and if those events are a higher or equal beat to the first object, and a lower or equal beat to the last object, it will add it to the selection array. It will then set the outline color, and invoke `ObjectWasSelectedEvent` if told to do so. 
+
+`Deselect` is another method that runs when you deselect an object. It will simply remove the object from the `SelectedObjects` list, set the outline visibility to false, and invoke `SelectionChangedEvent`. The same goes for `DeselectAll`. It iterates through every selected object, and passes the object through the `Deselect` method.
+
+`Delete` is a method that deletes an object from the difficulty. `SelectedObjects` gets passed into this method and deletes them by the `DeleteObject` method in the `BeatmapObjectContainerCollection`.
+
+`Copy` is a method that handles copying objects in the difficulty. It simply checks if there are `SelectedObjects`, clears the `CopiedObjects` List, it then filters the `SelectedObjects` list by `JsonTime`, then iterates through that and sends it to the `CopiedObjects` list. It also checks if the user used cut (ctrl + X) instead of copy, which would just delete the object(s) after copying.
+
+`Paste` is a method similar to `Copy`, However, its reversed, and includes a lot more logic to make sure everything is ordered properly, and nothing overlaps. It starts off by calling `DeselectAll` to deselect all selected objects. It then iterates through the `CopiedObjects` list, creates a new event with the same properties of the event, but with the modified `JsonTime`. 
+(It also performs checks if the object is a slider, which contains `TailJsonTime` which should also be offsetted),
+then it adds the object to the `Pasted` list. Next, it iterates through the `Pasted` list, spawns it, and selects it (adds to the `SelectionList`). (Some extra logic is not covered here).
+
+
 
 ### Keybinds Controller
+**Will be covered soon or never.**
 
 ### Note Lanes Controller
+
 
 ### Lightshow Controller
 
