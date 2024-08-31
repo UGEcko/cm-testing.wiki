@@ -84,6 +84,16 @@ This class handles the loading of the difficulty into the editor. It works with 
 The Map Loader class handles loading data into the objects corresponding grid container. Starting with `UpdateMapData`, this simply sets the global map property, and converts bpm to official. `HardRefresh` uses `LoadObjects` to load specific beatmap objects to the grid containers. Then it refreshes the manager tracks. Lastly, `LoadObjects` is what loads the beatmap objects into the grid containers. It takes in a List of the objects where the objects type is inherited from `BaseObject`. `Collection` is the grid container that the object corresponds to (Notes would sent to the `Note Grid Container`, Events would be sent to the `Event Grid Container`). It will perform a check to see if the collection isn't null, then it will sort, and set the `MapObjects` of the container to the collection objects. It will then go through and check if its an event or customEvent and do appropriate action.
 
 ## Auto Time Sync Controller
+The Audio Time Sync Controller is a class that many classes of CM use as this handles timing in CM. 
+Starting off, looking at `CurrentJsonTime`, you can get or set it. When setting, it will set the `currentJsonTime` to that value, and set the `currentSongBpmTime` to the value fed through a converter. It will set `currentSeconds`, then it will call `ValidatePosition`, then `UpdateMovables`. 
+
+(`currentSongBpmTime` and `currentSeconds` are properties of the class aswell, and they can be get/set through the same way, just a difference in converting.)
+
+Now moving to Start. This is used to declare that Audio Time Sync Controller (atsc) is initialized, and the process. This mostly consists of setting the audio source to the proper clips and sources. It also adds listeners to the Song Speed and SongVolume settings in which UpdateSong(Speed/Volume) would be called. Finally, initialized is set to true.
+
+On Update, we see it tracks the time by taking the current seconds and adding audioLatencyCompensation, along with the timeSpeed to adjust for speed. It then sets CurrentSeconds by adding its current value by deltaTime, aswell as the previous calculations.
+
+(Finish)
 
 ## Song Speed Controller
 
