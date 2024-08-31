@@ -11,13 +11,13 @@ The MapEditor is one of the 2 cameras that ChroMapper comes with by default. (Th
 ## Camera Controller (Class)
 Like mentioned previously; the Camera Controller class is attached to all Cameras in the editor. This class includes many properties (Many of which being position/rotation presets for the 2 default cameras, camera movement speed, mouse sensitivity, and more.)
 
-## Universal Additional Camera Data 
+### Universal Additional Camera Data 
 Idk what this is lmao
 
-## Audio Util
+### Audio Util
 Doesnt seem *that* important to document...
 
-## Camera Position To Chunk 
+### Camera Position To Chunk 
 Something with ChroMappers Intersections raycasting system.
 
 
