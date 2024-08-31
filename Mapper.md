@@ -57,19 +57,31 @@ then it adds the object to the `Pasted` list. Next, it iterates through the `Pas
 **Will be covered soon or never.**
 
 ### Note Lanes Controller
+`Note Lanes Controller` is a class that manages the amount of note lanes in the editor (by default is 4). Since there is a setting for the amount of note lanes, the `Start` method will add a listener using `Settings.NotifiyBySettingName` to add `UpdateNoteLanes` to run and pass the value when the setting is changed. `UpdateNoteLanes` works by taking in the value, parsing it, and it performs some logic to change the lanes amount. First, if the amount is less than 4 (default), it will return and not do anything. Next, it will make sure `noteLanes` is even, because an odd number results in the outer grids being cut in half. It then sets the `notePlacementGridChild` size to `noteLanes / 2`, and sets the `NoteGrid` class scale accordingly.
 
 
 ### Lightshow Controller
+LightshowController is a class that manages the objects of the editor when you enter LightShow mode. By default, the `Moveable Grid` and `Rotating` parent (Grids) are in here. So simply it just toggles the activity status of everything in the `thingsToToggle` array in the `OnToggleLightshowMode` along with `UpdateLightshow` methods.
 
 ### Beatmap Action Container
+**Guaranteed to be documented soon.**
 
 ### Pause Toggle Lights
+**Likely to be documented soon.**
 
 ### Box Selection Placement Controller
+**Likely to be documented soon.**
 
 <hr>
 
 ## Level Loader
+This object contains all of the class components for loading the map into the editor.
+
+### Load Inital Map
+This class handles the loading of the difficulty into the editor. It works with `MapLoader` to do this. Looking into `LoadMap`, we see the method performs some checks such as checking if the map is not null, and it doesn't proceed until the `Audio Time Sync Controller` is initialized. After, it sets the global properties of `song` and `diff` to the `BeatSaberSongContainer` `Song` and `DifficultyData`. Moving on, we see the method then attempts to load any custom Platforms, and checks if the difficulty supports directional movement. Later, it also checks if the descriptor colors do not equal the default environments colors, and if they do not, they get set to the platforms colors. Finally, `loader.UpdateMapData` is called to update the loaders data, its then refreshed, and `LevelLoadedEvent` is invoked.
+
+### Map Loader
+The Map Loader class handles loading data into the objects corresponding grid container. Starting with `UpdateMapData`, this simply sets the global map property, and converts bpm to official. `HardRefresh` uses `LoadObjects` to load specific beatmap objects to the grid containers. Then it refreshes the manager tracks. Lastly, `LoadObjects` is what loads the beatmap objects into the grid containers. It takes in a List of the objects where the objects type is inherited from `BaseObject`. `Collection` is the grid container that the object corresponds to (Notes would sent to the `Note Grid Container`, Events would be sent to the `Event Grid Container`). It will perform a check to see if the collection isn't null, then it will sort, and set the `MapObjects` of the container to the collection objects. It will then go through and check if its an event or customEvent and do appropriate action.
 
 ## Auto Time Sync Controller
 
