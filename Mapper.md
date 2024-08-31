@@ -25,6 +25,29 @@ Something with ChroMappers Intersections raycasting system.
 # Editor
 A VERY lengthy gameobject. This object contains many components, and many objects with many components. Since everything in here has a lot of moving parts and dependencies of each other, I will try to locate the base and move up.
 
+### Auto Save Controller
+This controller controls auto saving of maps. The class consists of properties such as the max autosaves count. Most of the action happens in the `Start`, `Update`, and `Save` methods. On The `Start` method, it initializes the `autoSaveToggle` property, and registers the autosaves to the class by looping through every autosave directory if there are any. In the `Update` method, it seems to be a bit of a mess, however focusing on the lower part, you notice `t` is incremented by `deltaTime`, and if `t` is larger than the `autoSaveInterval`, it will set `t` back to 0 and autosave. (TODO: Explain the save Method)
+
+### Editor Scale Controller
+
+### Select Object On Grid
+
+### Selection Controller
+
+### Keybinds Controller
+
+### Note Lanes Controller
+
+### Lightshow Controller
+
+### Beatmap Action Container
+
+### Pause Toggle Lights
+
+### Box Selection Placement Controller
+
+<hr>
+
 ## Level Loader
 
 ## Auto Time Sync Controller
